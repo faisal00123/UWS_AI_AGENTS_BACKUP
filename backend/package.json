@@ -1,0 +1,49 @@
+{
+  "name": "uws-ai-sales-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AI Sales Calling Agent platform for Lumen Edge (UWS) - lead discovery, website analysis, explainable lead scoring, permitted outreach, CRM pipeline and reporting.",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env src/server/index.ts",
+    "dev": "node --disable-warning=ExperimentalWarning --watch --env-file-if-exists=.env src/server/index.ts",
+    "test": "node --disable-warning=ExperimentalWarning --test \"tests/**/*.test.ts\"",
+    "test:coverage": "node --disable-warning=ExperimentalWarning --test --experimental-test-coverage \"tests/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "migrate": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env src/cli/migrate.ts",
+    "migrate:pg": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env src/cli/migrate-pg.ts",
+    "extract:osm": "node --disable-warning=ExperimentalWarning scripts/extract-osm.ts",
+    "setup": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env src/cli/setup.ts",
+    "seed:demo": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env src/cli/seed-demo.ts",
+    "backup": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env src/cli/backup.ts",
+    "restore": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env src/cli/restore.ts",
+    "doctor": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env src/cli/doctor.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1170.0",
+    "apify-client": "^3.0.0",
+    "exceljs": "^4.4.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.0.0",
+    "helmet": "^8.1.0",
+    "pdfkit": "^0.15.2",
+    "pdfmake": "^0.3.16",
+    "pg": "^8.23.1",
+    "retell-sdk": "^6.2.28",
+    "ws": "^8.22.1",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.5.16",
+    "@types/express": "^5.0.5",
+    "@types/node": "^24.10.1",
+    "@types/pdfkit": "^0.17.7",
+    "@types/pg": "^8.23.1",
+    "@types/ws": "^8.18.2",
+    "osm-pbf-parser": "^2.3.0",
+    "typescript": "^5.9.3"
+  }
+}
